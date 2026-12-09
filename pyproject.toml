@@ -1,0 +1,21 @@
+[project]
+name = "prefect-vpsij-integration"
+version = "0.1.0"
+description = "Integration of vPSIJ for Prefect workflow"
+readme = "README.md"
+authors = [
+    { email = "soratouch@hotmail.com" }
+]
+requires-python = ">=3.8"
+dependencies = []
+
+#[project.scripts]
+#vpsij-updater = "vPSIJ_updater.job_rpc_client:update"
+
+[build-system]
+requires = ["uv_build>=0.6.8"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "prefect-vpsij"
+module-root = ""
