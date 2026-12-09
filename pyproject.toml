@@ -17,5 +17,5 @@ requires = ["uv_build>=0.6.8"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "prefect-vpsij"
+module-name = "prefect_vpsij"
 module-root = ""
