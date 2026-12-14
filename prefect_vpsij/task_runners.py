@@ -137,7 +137,7 @@ class vPSIJTaskRunner( TaskRunner ):
   ) -> PrefectvPSIJFuture[ R ]:
 
     if parameters == None:
-      submiited_job = self.job_executor.submit_python.submit_python( 
+      submiited_job = self.job_executor.submit_python( 
         task.fn, 
         secure_channel = secure_channel, 
         callback_address = callback_address,
@@ -146,7 +146,7 @@ class vPSIJTaskRunner( TaskRunner ):
         updater_ssh_user_address = updater_ssh_user_address
       ) 
     else:
-      submiited_job = self.job_executor.submit_python.submit_python( 
+      submiited_job = self.job_executor.submit_python( 
         task.fn, 
         kwargs = parameters, 
         secure_channel = secure_channel, 
