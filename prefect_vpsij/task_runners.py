@@ -12,7 +12,8 @@ from typing import (
     TypeVar,
     Union,
     overload,
-    Literal
+    Literal,
+    Dict
 )
 
 from typing_extensions import ParamSpec
@@ -89,10 +90,10 @@ class PrefectvPSIJFuture(PrefectWrappedFuture[R, vPSIJ.Executor]):
 
 class vPSIJTaskRunner( TaskRunner ):
 
-  def __init__( self, instance: str, job_spec: Dict[ str, object], work_directory: Union[ str, Path, None ] = None, keep_files = False ):
+  def __init__( self, instance: str, job_spec: Dict[ str, object ], rpc: bool = True, work_directory: Union[ str, Path, None ] = None, keep_files = False ):
     self.instance = instance
     self.job_spec = job_spec
-    self.job_executor = vPSIJ_wrapper( instance, spec = job_spec, work_directory = work_directory )
+    self.job_executor = vPSIJ_wrapper( instance, spec = job_spec, rpc = rpc, work_directory = work_directory )
 
     self._exit_stack = ExitStack()
 
@@ -133,7 +134,6 @@ class vPSIJTaskRunner( TaskRunner ):
     callback_address: Literal[ 'hostname', 'ip', 'custom' ] = 'hostname',
     custom_callback_address: Optional[ str ] = None,
     custom_callback_port: Optional[ str ] = None,
-    updater_ssh_user_address: Optional[ str ] = None
   ) -> PrefectvPSIJFuture[ R ]:
 
     if parameters == None:
@@ -143,7 +143,6 @@ class vPSIJTaskRunner( TaskRunner ):
         callback_address = callback_address,
         custom_callback_address = custom_callback_address,
         custom_callback_port = custom_callback_port,
-        updater_ssh_user_address = updater_ssh_user_address
       ) 
     else:
       submiited_job = self.job_executor.submit_python( 
@@ -153,7 +152,6 @@ class vPSIJTaskRunner( TaskRunner ):
         callback_address = callback_address,
         custom_callback_address = custom_callback_address,
         custom_callback_port = custom_callback_port,
-        updater_ssh_user_address = updater_ssh_user_address
       ) 
     if not isinstance( self.job_executor.job.spec.custom_key_value, dict ):
       self.job_executor.job.spec.custom_key_value = {}
